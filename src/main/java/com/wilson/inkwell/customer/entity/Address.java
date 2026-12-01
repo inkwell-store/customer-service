@@ -43,7 +43,7 @@ public class Address {
     private String street;
     
     @Column(name = "number", nullable = false)
-    private Integer number;
+    private String number;
 
     @Column(name = "city", nullable = false)
     private String city;

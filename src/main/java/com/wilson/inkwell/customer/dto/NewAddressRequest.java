@@ -18,7 +18,7 @@ public record NewAddressRequest(
     String street,
     
     @NotNull(message = "number is required")
-    Integer number,
+    String number,
     
     @NotBlank(message = "city is required")
     String city,

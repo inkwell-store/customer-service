@@ -7,7 +7,7 @@ public record AddressResponse(
     long id,
     String name,
     String street,
-    int number,
+    String number,
     String city,
     UsaStateEnum state,
     String postalCode,

@@ -10,7 +10,7 @@ import com.wilson.inkwell.customer.enums.UsaStateEnum;
 public record UpdateAddressRequest(
     String name,
     String street,
-    Integer number,
+    String number,
     String city,
     UsaStateEnum state,
     String postalCode,

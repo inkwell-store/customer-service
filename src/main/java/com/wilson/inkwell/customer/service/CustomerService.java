@@ -20,9 +20,11 @@ import com.wilson.inkwell.customer.utils.UnsetEntityField;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j 
 public class CustomerService {
 
     private final CustomerRepository customerRepository;
@@ -33,6 +35,7 @@ public class CustomerService {
         "photo",
         "date_of_birth");
 
+    @Transactional 
     public void createNewCustomer(UUID credentialUuid) {
 
         Customer newCustomer = new Customer();
@@ -69,16 +72,16 @@ public class CustomerService {
 
             switch (ProfileAttributes.fromValue(att)) {
                 case FIRST_NAME:
-                    responseBody.put(ProfileAttributes.FIRST_NAME.value(), customer.getFirstName());
+                    responseBody.put("firstName", customer.getFirstName().equals(UnsetEntityField.NOT_SET_YET) ? null : customer.getFirstName());
                     break;
                 case LAST_NAME:
-                    responseBody.put(ProfileAttributes.LAST_NAME.value(), customer.getLastName());
+                    responseBody.put("lastName", customer.getLastName().equals(UnsetEntityField.NOT_SET_YET) ? null : customer.getLastName());
                     break;
                 case PHOTO:
-                    responseBody.put(ProfileAttributes.PHOTO.value(), customer.getPhoto());
+                    responseBody.put("photo", customer.getPhoto());
                     break;
                 case DATE_OF_BIRTH:
-                    responseBody.put(ProfileAttributes.DATE_OF_BIRTH.value(), customer.getDateOfBirth());
+                    responseBody.put("dateOfBirth", customer.getDateOfBirth());
                     break;
             }
         }
@@ -89,7 +92,7 @@ public class CustomerService {
 
     @Transactional
     public ProfileResponse patchProfile(UpdateProfileRequest request) {
-        ;
+        
         Customer customer = customerRepository.getCustomerByCredentialId(getAuthenticatedUuid()).orElseThrow(
                 () -> new CustomerNotFoundException("Customer not found"));
 
